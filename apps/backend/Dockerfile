@@ -25,10 +25,12 @@ COPY apps/backend apps/backend
 COPY apps/web/package.json apps/web/package.json
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter @hexvault/backend run build
+RUN pnpm pkg delete scripts.prepare && rm -rf node_modules apps/*/node_modules && pnpm install --prod --frozen-lockfile --filter @hexvault/backend
 
 FROM node:22-bookworm-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends openssl \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production
 WORKDIR /repo/apps/backend
 
