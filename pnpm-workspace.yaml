@@ -28,3 +28,8 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@ledgerhq/hw-app-solana@7.11.0'
+
+overrides:
+  cross-spawn: ^7.1.0
+  shell-quote: ^1.11.0
+  vite@7: ^7.3.8
